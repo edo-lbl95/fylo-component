@@ -1,0 +1,211 @@
+:root {
+    font-size: 14px;
+    --blue-200: hsl(243, 100%, 93%);
+    --grayish-blue: hsl(229, 7%, 55%);
+    --blue-850: hsl(228, 56%, 26%);
+    --blue-950: hsl(229, 57%, 11%);
+    --primary-light: hsl(6, 100%, 80%);
+    --primary-dark: hsl(335, 100%, 65%);
+    --primary-gradient: linear-gradient( to right,
+        hsl(6, 100%, 80%),
+        hsl(335, 100%, 65%));
+    --white: #f9f9f9;
+    --black: #0a0a0a;
+    font-family: 'Raleway', sans-serif
+}
+
+/*Mobile Styles*/
+
+body {
+    background: url(images/bg-mobile.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin: 0;
+}
+
+main {
+    height: 95vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+    
+.component {
+    background: var(--blue-850);
+    padding: 2rem;
+    border-radius: 10px;
+}
+
+.nav {
+    border-top-right-radius: 75px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.icon-row {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+/*Fix the width of the icons. Put them in their own containers*/
+.icon-wrapper {
+    border-radius: 10px;
+    background: var(--blue-950);
+    height: 3rem;
+    width: 3rem;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.info {
+    color: var(--blue-200);
+    position: relative;
+    text-align: center;    
+}
+
+.remaining-data {
+    background: var(--white);
+    color: var(--black);
+    position: absolute;
+    bottom: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    text-align: center;
+    padding: 2vh 0;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.number {
+    font-size: 2rem;
+    color: black;
+    font-weight: 700;
+}
+
+.gb-count {
+    text-transform: uppercase;
+    color: var(--blue-200);
+    font-weight: 700;
+}
+
+.remaining-data > .gb-count {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    color: var(--grayish-blue);
+}
+
+.data-bar {
+    width: 100%;
+    border-radius: 30px;
+    background: hsl(from var(--blue-950) h s l / 0.5);
+    height: 1rem;
+    padding: 5px;
+}
+
+.data-progress {
+    width: 81.5%;
+    background: var(--primary-gradient);
+    height: 100%;
+    border-radius: 30px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.progress-indicator {
+    width: 10px;
+    height: 60%;
+    margin: 3px;
+    border-radius: 500px;
+    background-color: var(--white);
+    border: 1px solid white;
+}
+
+.progress-labels {
+    display: flex;
+    justify-content: space-between;
+}
+
+.attribution {
+    background: var(--blue-200);
+    padding: 1.5vh;
+}
+
+a:link {
+    text-decoration: none;
+    color: var(--black);
+    font-style: italic;
+}
+
+@media (min-width:800px) {
+
+    body {
+        background-color: var(--blue-950);
+        background-image: url(images/bg-desktop.png);
+        background-position: 0 45vh;
+
+    }
+
+    .container {
+        flex-direction: row;
+        width: 90%;
+        max-width: 800px;
+    }
+
+    .nav {
+        width: 30%;
+    }
+
+    .info {
+        text-align: left;
+        height: 6.6rem;
+        width: 70%;
+        align-self: flex-end;
+    }
+
+
+    .remaining-data {
+        bottom: 80%;
+        left: 80%;
+    }
+
+    .triangle {
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-width: 30px 0px 0px 30px;
+        border-color: var(--white) transparent transparent transparent;
+        transform: rotate(0deg);
+        position: absolute;
+        right: 0;
+        top: 80%;
+        
+    }
+
+    
+
+}
